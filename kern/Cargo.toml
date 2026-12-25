@@ -1,0 +1,24 @@
+[package]
+name = "sternenwarte-kern"
+description = "Sternenwarte: Kern ohne Oberfläche und ohne Netz (Bilder, Stapeln, Himmel, Wissen)"
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+
+[features]
+# Beschreibt die Typen für die Oberfläche in TypeScript
+vertrag = ["dep:ts-rs"]
+
+[dependencies]
+half = "2"
+image = { version = "0.25", default-features = false, features = ["jpeg", "png"] }
+rayon = "1"
+serde.workspace = true
+serde_json.workspace = true
+thiserror.workspace = true
+tiff = "0.11"
+ts-rs = { workspace = true, optional = true }
+unicode-normalization = "0.1"
+
+[dev-dependencies]
+tempfile.workspace = true

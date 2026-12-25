@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>CFBundleDevelopmentRegion</key>
+  <string>de</string>
+  <key>CFBundleLocalizations</key>
+  <array>
+    <string>de</string>
+  </array>
+  <key>NSDesktopFolderUsageDescription</key>
+  <string>Die Sternenwarte liest Aufnahmen, die dort liegen, und speichert fertige Bilder.</string>
+  <key>NSDocumentsFolderUsageDescription</key>
+  <string>Die Sternenwarte liest Aufnahmen, die dort liegen, und speichert fertige Bilder.</string>
+  <key>NSDownloadsFolderUsageDescription</key>
+  <string>Die Sternenwarte liest Aufnahmen, die dort liegen, und speichert fertige Bilder.</string>
+  <key>NSNetworkVolumesUsageDescription</key>
+  <string>Die Sternenwarte liest Aufnahmen, die dort liegen.</string>
+  <key>NSRemovableVolumesUsageDescription</key>
+  <string>Die Sternenwarte liest Aufnahmen vom angeschlossenen Teleskop.</string>
+</dict>
+</plist>

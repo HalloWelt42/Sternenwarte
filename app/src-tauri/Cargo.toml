@@ -1,0 +1,34 @@
+[package]
+name = "sternenwarte-app"
+description = "Sternenwarte: Mac-App-Hülle; Dateien, Netz und Fenster um den Kern herum"
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+
+[features]
+# Bedient die App von außen, für app/pruefung; nie in der fertigen App
+pruefstand = []
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+serde_json.workspace = true
+
+[dependencies]
+half = "2"
+image = { version = "0.25", default-features = false, features = ["gif", "jpeg", "png", "tiff", "webp"] }
+rayon = "1"
+serde.workspace = true
+serde_json.workspace = true
+sternenwarte-kern = { path = "../../kern", features = ["vertrag"] }
+tauri = { version = "2", features = [] }
+tauri-plugin-dialog = "2"
+ts-rs.workspace = true
+ureq = { version = "3", default-features = false, features = ["rustls", "platform-verifier"] }
+
+[dev-dependencies]
+tempfile.workspace = true
+
+[target.'cfg(target_os = "macos")'.dependencies]
+objc2 = "0.6"
+objc2-app-kit = "0.3"
+objc2-foundation = "0.3"

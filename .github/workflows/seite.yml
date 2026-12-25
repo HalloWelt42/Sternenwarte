@@ -1,0 +1,56 @@
+# Prüft Kern und Oberfläche und liefert die Projektseite auf GitHub Pages aus. Die App selbst baut tools/paket.sh am Mac.
+name: Seite
+
+on:
+  push:
+    branches: [main]
+  # täglich, damit die Zahl der Sterne stimmt
+  schedule:
+    - cron: "23 4 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  bauen:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: oberflaeche/package-lock.json
+      - run: cargo test -p sternenwarte-kern
+      # Sterne, Sonne und Mond für den drehenden Himmel
+      - run: cargo run -p sternenwarte-kern --example seite -- oberflaeche/seite/public/daten
+      - run: npm --prefix oberflaeche ci
+      - run: npm --prefix oberflaeche run pruefen
+      - run: npm --prefix oberflaeche test
+      - run: npm --prefix oberflaeche run seite
+      # Fußzeile, Teilen, Installation als App und Betrieb ohne Netz
+      - uses: HalloWelt42/appkern/oberflaeche/oeffentlich@oeffentlich-1
+        with:
+          ordner: oberflaeche/dist-seite
+          name: Sternenwarte
+          dienst: true
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: oberflaeche/dist-seite
+
+  ausliefern:
+    needs: bauen
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.pages.outputs.page_url }}
+    steps:
+      - id: pages
+        uses: actions/deploy-pages@v4

@@ -1,0 +1,13 @@
+target/
+node_modules/
+dist/
+.DS_Store
+.idea/
+.vscode/
+.env
+notes/
+app/src-tauri/binaries/
+app/src-tauri/gen/
+# entsteht beim Bau der Projektseite
+oberflaeche/seite/public/daten/
+oberflaeche/dist-seite/
