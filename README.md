@@ -6,6 +6,8 @@ Aufnahmen vom Teleskop entwickeln, selbst stapeln und am Himmel wiederfinden.
 
 **Projektseite: https://hallowelt42.github.io/Sternenwarte/**
 
+Alles Wichtige in gut zwei Minuten: [Sternenwarte im Video](https://www.youtube.com/watch?v=nPGN1N3jyWQ)
+
 **[Für den Mac laden](https://github.com/HalloWelt42/Sternenwarte/releases/latest/download/Sternenwarte.dmg)** (Apple-Chip, ab macOS 13.3). Die App ist nicht bei Apple angemeldet. Beim ersten Start hilft
 unter "Systemeinstellungen", "Datenschutz & Sicherheit" die Taste "Dennoch öffnen".
 

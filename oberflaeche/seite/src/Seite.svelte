@@ -2,6 +2,14 @@
   import { FILM, LADEN, REPO, VERSION } from "./angaben";
   import Himmelsflaeche from "./Himmelsflaeche.svelte";
   import Vergleich from "./Vergleich.svelte";
+
+  // YouTube wird erst gefragt, wenn jemand den Film sehen will
+  let filmLaeuft = $state(false);
+  function filmZeigen(e: MouseEvent) {
+    if (e.metaKey || e.ctrlKey || e.shiftKey) return;
+    e.preventDefault();
+    filmLaeuft = true;
+  }
 </script>
 
 {#snippet bild(name: string, alt: string)}
@@ -26,10 +34,17 @@
 <main>
   {#if FILM}
     <section>
-      <a class="film" href="https://www.youtube.com/watch?v={FILM}" target="_blank" rel="noopener">
-        <img class="fenster" src="./bilder/film.webp" alt="Sternenwarte im Video" width="1280" height="720" loading="lazy" />
-        <span class="taste haupt"><i class="fa-solid fa-play"></i>Video ansehen</span>
-      </a>
+      {#if filmLaeuft}
+        <iframe
+          class="fenster film" src="https://www.youtube-nocookie.com/embed/{FILM}?autoplay=1&hl=de" title="Sternenwarte im Video"
+          allow="autoplay; encrypted-media; fullscreen; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin"
+        ></iframe>
+      {:else}
+        <a class="film" href="https://www.youtube.com/watch?v={FILM}" target="_blank" rel="noopener" onclick={filmZeigen}>
+          <img class="fenster" src="./bilder/film.webp" alt="Sternenwarte im Video" width="1280" height="720" />
+          <span class="taste haupt"><i class="fa-solid fa-play"></i>Video ansehen</span>
+        </a>
+      {/if}
     </section>
   {/if}
 
