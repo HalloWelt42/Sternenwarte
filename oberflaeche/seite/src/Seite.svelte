@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { FILM, LADEN, REPO, VERSION } from "./angaben";
+  import { FILM, LADEN, REPO } from "./angaben";
   import Himmelsflaeche from "./Himmelsflaeche.svelte";
   import Vergleich from "./Vergleich.svelte";
 
@@ -114,7 +114,7 @@
   <section class="laden">
     <h2>Laden und loslegen</h2>
     <ol>
-      <li><a href={LADEN}>Sternenwarte.dmg</a> laden (Version {VERSION}) und die App in den Ordner Programme ziehen.</li>
+      <li><a href={LADEN}>Sternenwarte.dmg</a> laden und die App in den Ordner Programme ziehen.</li>
       <li>Beim ersten Start fragt macOS nach, weil die App nicht bei Apple angemeldet ist. Unter "Systemeinstellungen", "Datenschutz &amp; Sicherheit" gibt es dafür die Taste "Dennoch öffnen".</li>
       <li>Ordner mit deinen Aufnahmen wählen oder direkt vom angeschlossenen DWARF 3 importieren. Der Sternkompass geht auch ganz ohne Teleskop.</li>
     </ol>
