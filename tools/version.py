@@ -35,7 +35,7 @@ WURZEL = Path(__file__).resolve().parents[1]
 QUELLE = WURZEL / "version.json"
 CARGO = WURZEL / "Cargo.toml"
 SPERRE = WURZEL / "Cargo.lock"
-PAKETE = ("sternenwarte-kern", "sternenwarte-app")
+PAKETE = ("sternenwarte-kern", "sternenwarte-browser", "sternenwarte-app")
 
 Fassung = tuple[int, int, int]
 
