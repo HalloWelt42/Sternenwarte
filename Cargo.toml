@@ -5,7 +5,7 @@ resolver = "2"
 members = ["kern", "browser", "app/src-tauri"]
 
 [workspace.package]
-version = "1.0.7"
+version = "1.1.0"
 edition = "2021"
 publish = false
 
