@@ -9,7 +9,7 @@
   import { TEMPI } from "../lib/zeitraffer";
   import { einstellen, z } from "../lib/zustand.svelte";
   import Filter from "./Filter.svelte";
-  import Himmelskarte from "./Himmelskarte.svelte";
+  import Kompasskarte from "./Kompasskarte.svelte";
   import Kugeln from "./Kugeln.svelte";
   import Nachtliste from "./Nachtliste.svelte";
   import Steckbrief from "./Steckbrief.svelte";
@@ -117,7 +117,7 @@
         <Taste tat="vollbild" icon={z.vollbild ? "compress" : "expand"} titel="Vollbild" art="flach" />
       </div>
     </div>
-    <Himmelskarte />
+    <Kompasskarte />
     <div class="leiste">
       <Taste tat="jetzt" text="Jetzt" titel="Mit der Uhr laufen" />
       <button class="taste nur flach" title="Einen Tag zurück" aria-label="Einen Tag zurück" onclick={() => h.tage(-1)}><i class="fa-solid fa-chevron-left"></i></button>

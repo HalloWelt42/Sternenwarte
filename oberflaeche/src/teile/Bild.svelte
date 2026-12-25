@@ -5,7 +5,8 @@
   import { Bildflaeche, type Seite } from "../lib/bildflaeche";
   import { d } from "../lib/dunkelkammer.svelte";
   import { strecke } from "../lib/ziehen";
-  import { bildadresse, fragen, neueste, rohdaten } from "../lib/huelle";
+  import { bildadresse, fragen, rohdaten } from "../lib/huelle";
+  import { neueste } from "../lib/neueste";
 
   /** Werte vor der Tafel: Anteil überbelichteter Pixel und die Verteilung */
   const VERTEILUNG = 128;

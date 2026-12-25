@@ -9,5 +9,5 @@ notes/
 app/src-tauri/binaries/
 app/src-tauri/gen/
 # entsteht beim Bau der Projektseite
-oberflaeche/seite/public/daten/
+oberflaeche/seite/daten/
 oberflaeche/dist-seite/

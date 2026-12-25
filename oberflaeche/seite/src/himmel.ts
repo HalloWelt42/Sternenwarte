@@ -1,5 +1,7 @@
 // Der Himmel der Projektseite. Sterne, Sonne und Mond kommen fertig aus dem Kern der App (kern/examples/seite.rs), dazwischen
 // liegen Stunden; hier wird nur noch zwischen ihnen vermittelt.
+import himmelAdresse from "../daten/himmel.json?url";
+import sterneAdresse from "../daten/sterne.bin?url";
 import type { Kartendaten } from "../../src/lib/karte";
 import { azimutVon, drehung, hoeheVon, richtungsvektor, winkel, type Ansicht } from "../../src/lib/projektion";
 import type { Himmelslage } from "../../src/vertrag/Himmelslage";
@@ -21,13 +23,13 @@ export interface Himmel extends Himmelsdaten {
   sterne: Float32Array;
 }
 
-const holen = async (datei: string) => {
-  const antwort = await fetch(`./daten/${datei}`);
-  if (!antwort.ok) throw new Error(`${datei}: ${antwort.status}`);
+const holen = async (adresse: string) => {
+  const antwort = await fetch(adresse);
+  if (!antwort.ok) throw new Error(`${adresse}: ${antwort.status}`);
   return antwort;
 };
 export async function laden(): Promise<Himmel> {
-  const [daten, sterne] = await Promise.all([holen("himmel.json").then((a) => a.json()), holen("sterne.bin").then((a) => a.arrayBuffer())]);
+  const [daten, sterne] = await Promise.all([holen(himmelAdresse).then((a) => a.json()), holen(sterneAdresse).then((a) => a.arrayBuffer())]);
   return { ...(daten as Himmelsdaten), sterne: new Float32Array(sterne) };
 }
 

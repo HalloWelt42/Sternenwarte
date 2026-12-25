@@ -1,4 +1,4 @@
-# Prüft Kern und Oberfläche und liefert die Projektseite auf GitHub Pages aus. Die App selbst baut tools/paket.sh am Mac.
+# Prüft Kern und Oberfläche und liefert die Projektseite samt der Seite Draußen auf GitHub Pages aus. Die App selbst baut tools/paket.sh am Mac.
 name: Seite
 
 on:
@@ -28,15 +28,19 @@ jobs:
           node-version: 22
           cache: npm
           cache-dependency-path: oberflaeche/package-lock.json
-      - run: cargo test -p sternenwarte-kern
+      - run: cargo test -p sternenwarte-kern -p sternenwarte-browser
       # Sterne, Sonne und Mond für den drehenden Himmel
-      - run: cargo run -p sternenwarte-kern --example seite -- oberflaeche/seite/public/daten
+      - run: cargo run -p sternenwarte-kern --example seite -- oberflaeche/seite/daten
+      # derselbe Rechenkern für die Seite Draußen
+      - run: rustup target add wasm32-unknown-unknown
+      - run: bash tools/browserkern.sh
       - run: npm --prefix oberflaeche ci
       - run: npm --prefix oberflaeche run pruefen
       - run: npm --prefix oberflaeche test
       - run: npm --prefix oberflaeche run seite
-      # Fußzeile, Teilen, Installation als App und Betrieb ohne Netz
-      - uses: HalloWelt42/appkern/oberflaeche/oeffentlich@oeffentlich-1
+      # Fußzeile, Teilen, Installation als App und Betrieb ohne Netz. Fester Stand: Er legt auch die Sterndaten in den
+      # Vorrat und wartet bei schwachem Empfang nicht auf das Netz
+      - uses: HalloWelt42/appkern/oberflaeche/oeffentlich@9e60a7c5f11822e9778200987470d9c2bc3adc87
         with:
           ordner: oberflaeche/dist-seite
           name: Sternenwarte

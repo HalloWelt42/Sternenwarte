@@ -44,6 +44,8 @@ export interface Ansicht {
   hoehe: number;
   /** Grad von Rand zu Rand über die kürzere Seite */
   weite: number;
+  /** Wie schräg das Gerät gehalten wird, in Grad; ohne Angabe liegt der Horizont waagerecht */
+  rolle?: number;
 }
 export const WEITE = { kuppel: [1, 40], panorama: [4, 100], himmel: [3, 130] } as const;
 export const ANSICHTEN: Record<Kartenart, Ansicht> = {
@@ -51,6 +53,22 @@ export const ANSICHTEN: Record<Kartenart, Ansicht> = {
   panorama: { zoom: 1, x: 0, y: 0, azimut: 180, hoehe: 40, weite: 92 },
   himmel: { zoom: 1, x: 0, y: 0, azimut: 180, hoehe: 35, weite: 75 },
 };
+
+export const mal = (p: Vektor, q: Vektor) => p[0] * q[0] + p[1] * q[1] + p[2] * q[2];
+
+/** Wohin der Blick geht und was dabei auf dem Schirm rechts und oben ist */
+export interface Achsen {
+  vorn: Vektor;
+  rechts: Vektor;
+  oben: Vektor;
+}
+export function achsen(a: Pick<Ansicht, "azimut" | "hoehe" | "rolle">): Achsen {
+  const waagerecht: Vektor = [Math.cos(a.azimut * GRAD), -Math.sin(a.azimut * GRAD), 0];
+  const senkrecht = blickvektor(a.hoehe + 90, a.azimut);
+  const [c, s] = [Math.cos((a.rolle ?? 0) * GRAD), Math.sin((a.rolle ?? 0) * GRAD)];
+  const mische = (f: number, g: number) => [0, 1, 2].map((i) => waagerecht[i]! * f + senkrecht[i]! * g) as Vektor;
+  return { vorn: blickvektor(a.hoehe, a.azimut), rechts: mische(c, -s), oben: mische(s, c) };
+}
 
 export interface Projektion {
   /** `null`, wenn die Stelle hinter dem Betrachter oder in der Kuppel unter dem Horizont liegt */
@@ -94,11 +112,8 @@ export function projektion(art: Kartenart, a: Ansicht, breite: number, hoehe: nu
     };
   }
   // Winkeltreu wie ein Blick nach draußen
-  const vorn = blickvektor(a.hoehe, a.azimut);
-  const rechts: Vektor = [Math.cos(a.azimut * GRAD), -Math.sin(a.azimut * GRAD), 0];
-  const oben = blickvektor(a.hoehe + 90, a.azimut);
+  const { vorn, rechts, oben } = achsen(a);
   const f = kurz / 2 / (2 * Math.tan((a.weite * GRAD) / 4));
-  const mal = (p: Vektor, q: Vektor) => p[0] * q[0] + p[1] * q[1] + p[2] * q[2];
   return {
     massstab: f * GRAD,
     hin(v) {

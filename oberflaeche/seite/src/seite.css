@@ -55,6 +55,9 @@ section { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.8rem; min
 .text { display: grid; gap: 0.8rem; max-width: 46rem; color: var(--text-2); }
 .text h2, .laden h2, .quellen h2 { color: var(--text); }
 .fenster { width: 100%; border-radius: 9px; }
+/* Beide gleich hoch: 0,462 zu 1,439 sind ihre Seitenverhältnisse */
+.geraete { display: grid; grid-template-columns: 0.462fr 1.439fr; gap: clamp(0.5rem, 2vw, 1.5rem); align-items: start; }
+.text .taste { justify-self: start; }
 .film { position: relative; display: block; }
 iframe.film { width: 100%; aspect-ratio: 16 / 9; border: 0; }
 .film .taste { position: absolute; right: clamp(0.6rem, 3vw, 2rem); bottom: clamp(0.6rem, 3vw, 2rem); }

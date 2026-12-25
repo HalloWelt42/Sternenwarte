@@ -3,7 +3,8 @@
 import type { Artikelstand } from "../vertrag/Artikelstand";
 import type { Eintrag } from "../vertrag/Eintrag";
 import type { Sammelbericht } from "../vertrag/Sammelbericht";
-import { fragen, neueste, versuchen } from "./huelle";
+import { fragen, versuchen } from "./huelle";
+import { neueste } from "./neueste";
 import { melden } from "./meldungen.svelte";
 import { einstellen, einstellungenSichern, vorgang, z } from "./zustand.svelte";
 

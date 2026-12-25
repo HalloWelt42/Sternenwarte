@@ -8,7 +8,7 @@ import type { Modus } from "../vertrag/Modus";
 import { d } from "./dunkelkammer.svelte";
 import { h } from "./himmel.svelte";
 import { fragen, versuchen } from "./huelle";
-import { azimutVon, drehung, gezoomt, hoeheVon, richtungsvektor } from "./projektion";
+import { gezoomt } from "./projektion";
 import { w } from "./wissen.svelte";
 import { bestandLesen, einstellen, einstellungenSichern, z, type Bereich } from "./zustand.svelte";
 
@@ -43,12 +43,6 @@ export function kompassAuf(objekt: Parameters<typeof h.waehlen>[0]): void {
 export function wissenAuf(schluessel: string): void {
   z.bereich = "wissen";
   void w.oeffnen(schluessel);
-}
-
-function aufsZielRichten(): void {
-  if (!h.stelle) return h.ansichtZurueck();
-  const v = drehung(h.sternzeit, z.einstellungen.ort)(richtungsvektor(h.stelle.ra, h.stelle.dec));
-  h.richten(hoeheVon(v), azimutVon(v));
 }
 
 const bild = () => z.bereich === "dunkelkammer" && !!d.stand;
@@ -93,7 +87,7 @@ export const taten: Record<string, Tat> = {
   entwicklung_zurueck: { tu: () => d.zuruecksetzen(), geht: () => bild() && d.veraendert },
   abspielen: { tu: () => (h.spielt = !h.spielt), geht: kompass, an: () => h.spielt },
   jetzt: { tu: () => h.aufJetzt(), geht: kompass, an: () => h.jetzt },
-  zentrieren: { tu: aufsZielRichten, geht: () => himmel() && h.ziel !== null },
+  zentrieren: { tu: () => h.aufsZiel(), geht: () => himmel() && h.ziel !== null },
   karte_kuppel: karte("kuppel"),
   karte_panorama: karte("panorama"),
   karte_himmel: karte("himmel"),

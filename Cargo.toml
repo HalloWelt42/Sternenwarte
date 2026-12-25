@@ -1,10 +1,11 @@
-# Arbeitsbereich der Sternenwarte: der Kern ist eine Bibliothek ohne Oberfläche und ohne Netz, die Mac-App ihre Hülle.
+# Arbeitsbereich der Sternenwarte: der Kern ist eine Bibliothek ohne Oberfläche und ohne Netz. Die Mac-App ist seine Hülle,
+# browser bringt seinen Himmel als WebAssembly auf die Seite Draußen.
 [workspace]
 resolver = "2"
-members = ["kern", "app/src-tauri"]
+members = ["kern", "browser", "app/src-tauri"]
 
 [workspace.package]
-version = "1.0.6"
+version = "1.0.7"
 edition = "2021"
 publish = false
 

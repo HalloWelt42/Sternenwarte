@@ -13,9 +13,10 @@ import type { Wetter } from "../vertrag/Wetter";
 import type { Zeile } from "../vertrag/Zeile";
 import { untrack } from "svelte";
 import { mittagVor } from "./format";
-import { fragen, neueste } from "./huelle";
+import { fragen } from "./huelle";
+import { neueste } from "./neueste";
 import { RUHELAGE, type Haltung } from "./kugel";
-import { ANSICHTEN, drehung, hoeheVon, richtungsvektor, type Ansicht } from "./projektion";
+import { ANSICHTEN, azimutVon, drehung, hoeheVon, richtungsvektor, type Ansicht } from "./projektion";
 import { abgespielt, tempoZu } from "./zeitraffer";
 import { einstellen, z } from "./zustand.svelte";
 
@@ -208,6 +209,16 @@ class Himmel {
   }
   ansichtZurueck(): void {
     this.ansicht = { ...ANSICHTEN[z.einstellungen.karte] };
+  }
+  /** Wo das Ziel gerade steht */
+  zielblick = $derived.by(() => {
+    if (!this.stelle) return null;
+    const v = drehung(this.sternzeit, z.einstellungen.ort)(richtungsvektor(this.stelle.ra, this.stelle.dec));
+    return { hoehe: hoeheVon(v), azimut: azimutVon(v) };
+  });
+  aufsZiel(): void {
+    if (this.zielblick) this.richten(this.zielblick.hoehe, this.zielblick.azimut);
+    else this.ansichtZurueck();
   }
   /** Rückt eine Stelle des Himmels in die Mitte; in der ganzen Kuppel ist ohnehin alles zu sehen. */
   richten(hoehe: number, azimut: number): void {

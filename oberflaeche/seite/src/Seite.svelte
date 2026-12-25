@@ -25,6 +25,7 @@
     <p>Sieh nach, was heute Nacht am Himmel steht. Finde dein Ziel und mach aus den Aufnahmen deines Teleskops fertige Bilder.</p>
     <div class="tasten">
       <a class="taste haupt" href={LADEN}><i class="fa-solid fa-download"></i>Für den Mac laden</a>
+      <a class="taste" href="./draussen/"><i class="fa-solid fa-mobile-screen"></i>Auf Handy und iPad</a>
       <a class="taste" href={REPO}><i class="fa-brands fa-github"></i>Quelltext</a>
     </div>
     <small>Kostenlos, für Macs mit Apple-Chip ab macOS 13.3</small>
@@ -95,6 +96,19 @@
       <p>Große Zahlen sagen dir, in welche Richtung und wie hoch du zielen musst. Dazu kommen Himmelspol und Kippwinkel für die parallaktische Aufstellung und helle Sterne zum Anpeilen. Im Rotlicht bleiben deine Augen an die Dunkelheit gewöhnt.</p>
     </div>
     {@render bild("draussen", "Bereich Draußen im Rotlicht")}
+  </section>
+
+  <section>
+    <div class="text">
+      <h2>Auf Handy und iPad dabei</h2>
+      <p>Halte das Gerät an den Himmel, und die Karte dreht sich mit. Ein Pfeil führt dich zum Ziel, und an einem hellen Stern oder am Mond stellst du die Richtung genau ein. Liegt das Gerät auf dem gekippten Stativkopf, misst es die Neigung.</p>
+      <p>Lege die Seite auf den Startbildschirm, dann startet sie wie eine App und läuft auch ohne Netz.</p>
+      <a class="taste haupt" href="./draussen/"><i class="fa-solid fa-mobile-screen"></i>Draußen öffnen</a>
+    </div>
+    <div class="geraete">
+      <img class="fenster" src="./bilder/handy.webp" alt="Karte auf dem Handy, sie folgt dem Gerät" width="780" height="1688" loading="lazy" />
+      <img class="fenster" src="./bilder/ipad.webp" alt="Karte, Ziele und Ausrichten auf dem iPad" width="2360" height="1640" loading="lazy" />
+    </div>
   </section>
 
   <section class="laden">

@@ -1,0 +1,14 @@
+[package]
+name = "sternenwarte-browser"
+description = "Sternenwarte: der Himmel des Kerns als WebAssembly für die Seite Draußen"
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+sternenwarte-kern = { path = "../kern" }
+serde.workspace = true
+serde_json.workspace = true

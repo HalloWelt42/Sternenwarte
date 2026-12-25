@@ -6,6 +6,8 @@ Aufnahmen vom Teleskop entwickeln, selbst stapeln und am Himmel wiederfinden.
 
 **Projektseite: https://hallowelt42.github.io/Sternenwarte/**
 
+**Für Handy und iPad: https://hallowelt42.github.io/Sternenwarte/draussen/**
+
 Alles Wichtige in gut zwei Minuten: [Sternenwarte im Video](https://www.youtube.com/watch?v=nPGN1N3jyWQ)
 
 **[Für den Mac laden](https://github.com/HalloWelt42/Sternenwarte/releases/latest/download/Sternenwarte.dmg)** (Apple-Chip, ab macOS 13.3). Die App ist nicht bei Apple angemeldet. Beim ersten Start hilft
@@ -21,6 +23,10 @@ Sternenwarte ist eine Mac-App für die Bilder eines DWARF 3. Sie hat vier Bereic
 - **Wissen**: Artikel der Wikipedia zu den Objekten, gespeichert neben den Aufnahmen und ohne Netz lesbar.
 - **Draußen**: Für den Abend am Teleskop. Wohin die Drehachse für den EQ-Modus zeigen muss, in welcher Richtung und Höhe
   das Ziel steht, was gerade lohnt und welche hellen Sterne sich zum Anpeilen eignen. Auf Wunsch alles in Rot.
+
+Den Bereich Draußen gibt es auch als Webseite für Handy und iPad. Der Himmel dreht sich dort mit dem Gerät, und an einem
+hellen Stern oder am Mond lässt sich die Richtung nachstellen. Legt man das Gerät auf den gekippten Stativkopf, misst es
+die Neigung. Vom Startbildschirm aus startet die Seite auch ohne Netz.
 
 Die Originale des Teleskops ändert die App nie. Der Import kopiert, und was sie selbst ablegt, sind Artikel im Ordner
 `wiki` des Arbeitsordners und ihre Einstellungen.
@@ -50,10 +56,11 @@ bash tools/installieren.sh
 Das zweite Skript baut die App und legt sie in den Ordner Programme. Wer eine eigene Signatur im Schlüsselbund hat, nennt
 sie mit `git config sternenwarte.signatur "Name"`. `bash tools/paket.sh <Ordner>` packt die App zum Weitergeben.
 
-Die Projektseite holt ihren Himmel aus dem Kern:
+Die Projektseite holt ihren Himmel aus dem Kern, die Seite Draußen bringt den Kern als WebAssembly mit. Dafür braucht Rust
+einmal `rustup target add wasm32-unknown-unknown`.
 
 ```bash
-cargo run -p sternenwarte-kern --example seite -- oberflaeche/seite/public/daten && npm --prefix oberflaeche run seite
+cargo run -p sternenwarte-kern --example seite -- oberflaeche/seite/daten && bash tools/browserkern.sh && npm --prefix oberflaeche run seite
 ```
 
 ## Aufbau
@@ -61,9 +68,10 @@ cargo run -p sternenwarte-kern --example seite -- oberflaeche/seite/public/daten
 | Ordner | Inhalt |
 |---|---|
 | `kern/` | Alles Rechnen in Rust: Bilder lesen, stapeln, entwickeln, Himmel, Artikel. Kennt weder Fenster noch Netz. |
+| `browser/` | Der Himmel des Kerns als WebAssembly für die Seite Draußen |
 | `app/src-tauri/` | Die Hülle: Fenster, Menü, Einstellungen, Netz, Bilder für die Oberfläche |
 | `oberflaeche/` | Die Oberfläche in Svelte |
-| `oberflaeche/seite/` | Die Projektseite, gezeichnet mit der Sternkarte der App |
+| `oberflaeche/seite/` | Die Projektseite und die Seite Draußen, beide mit der Sternkarte der App |
 | `app/pruefung/` | Rundgänge durch die echte App |
 
 Die Typen zwischen Rust und Oberfläche entstehen beim Testen des Kerns und der Hülle in `oberflaeche/src/vertrag`.
